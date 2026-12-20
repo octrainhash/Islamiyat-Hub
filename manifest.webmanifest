@@ -1,0 +1,17 @@
+{
+  "name": "Islamiyat Hub",
+  "short_name": "Islamiyat Hub",
+  "description": "Islamiyat revision for O Level, IGCSE, A Level, Edexcel, AQA and Pakistani boards: notes, flashcards, MCQs and an AI mentor, in English and Urdu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111f",
+  "theme_color": "#0f6b4f",
+  "icons": [
+    {"src": "icons/icon-192.png","sizes": "192x192","type": "image/png"},
+    {"src": "icons/icon-512.png","sizes": "512x512","type": "image/png"},
+    {"src": "icons/icon-maskable-192.png","sizes": "192x192","type": "image/png","purpose": "maskable"},
+    {"src": "icons/icon-maskable-512.png","sizes": "512x512","type": "image/png","purpose": "maskable"}
+  ]
+}
