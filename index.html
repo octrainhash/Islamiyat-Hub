@@ -756,6 +756,7 @@ var TRACK_RAW = (function(){ try{ var t=JSON.parse(localStorage.getItem("ihub-se
 var GRADE11 = false, C11_MODS = [];
 var ORDER = [ "full" ];
 var SYS = SYSTEMS[TRACK_RAW||"olevel"];
+function SN(){ return (SYS&&SYS.name)||"Islamiyat"; }
 SUBJ.full.name=SYS.name; SUBJ.full.short=SYS.short; SUBJ.full.icon=SYS.icon; SUBJ.full.tip=SYS.tip;
 function curTrack(){ return TRACK_RAW||"olevel"; }
 function gradeLabel(){ return ((typeof S!=="undefined"&&S&&S.examFor)?"Preparing for "+S.examFor+". ":"")+SYS.name+": "+SYS.tip; }
