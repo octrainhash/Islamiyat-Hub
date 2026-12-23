@@ -5558,6 +5558,10 @@ function ihBrd(b){ var m=b.mod; return /^p/.test(m)?"any Pakistani education boa
 var BK_FOR={p6:"For Grade 6 · Pakistan National Curriculum",p7:"For Grade 7 · Pakistan National Curriculum",p8:"For Grade 8 · Pakistan National Curriculum",p9:"For Matric Class 9 · all Pakistani boards",p10:"For Matric Class 10 · all Pakistani boards",p11:"For Intermediate Class 11 · all Pakistani boards",p12:"For Intermediate Class 12 · all Pakistani boards",a1:"For Cambridge AS and A Level 9488",a2:"For Cambridge AS and A Level 9488",a3:"For Cambridge A Level 9488",a4:"For Cambridge A Level 9488",xa:"For Pearson Edexcel International GCSE 4IS1",xb:"For Pearson Edexcel International GCSE 4IS1",xc:"For Pearson Edexcel International GCSE 4IS1",eb1:"For Edexcel GCSE Religious Studies B",eb2:"For Edexcel GCSE Religious Studies B",aq1:"For AQA GCSE Religious Studies A",aq2:"For AQA GCSE Religious Studies A"};
 function BKUR(b){ return NOTESDATA.some(function(n){ return n.mod===b.mod&&n.html_ur; }); }
 var BOOKBY={}; BOOKS.forEach(function(b){ BOOKBY[b.id]=b; });
+/* every unit of the notes belongs to a book: units added later join the last textbook of their subject */
+(function bkFill(){ if(typeof SYLL==="undefined"||!SYLL.length){ setTimeout(bkFill,60); return; } var U={}; SYLL.forEach(function(x){ if(x.subj!=="full"||x.title.indexOf(" › ")<0) return; var u=x.title.replace(/^[\d.]+\s+/,"").split(" › ")[0]; if(!/^Exam (technique|guide)/.test(u)) (U[x.mod]=U[x.mod]||{})[u]=1; });
+  Object.keys(U).forEach(function(m){ var L=BOOKS.filter(function(b){ return b.mod===m&&b.kind!=="practice"; }); if(!L.length||L.some(function(b){ return b.parents==="all"; })) return; var A=L.filter(function(b){ return Array.isArray(b.parents); }); if(!A.length) return;
+    Object.keys(U[m]).forEach(function(u){ if(!A.some(function(b){ return b.parents.indexOf(u)>=0; })) A[A.length-1].parents.push(u); }); }); })();
 
 /* ---------- cover and chapter art (drawn in code, so it works offline) ---------- */
 function bkRnd(seed){ var s=seed; return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
